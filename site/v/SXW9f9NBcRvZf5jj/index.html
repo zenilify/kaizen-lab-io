@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puglietta's Home Lab | Kaizen Lab I/O</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://kaizen-lab.io/v/SXW9f9NBcRvZf5jj/">
+<meta property="og:title" content="Puglietta's Home Lab">
+<meta property="og:image" content="https://kaizen-lab.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<style>
+/* unlisted video page, English + Spanish. Not linked from any page, not in the sitemap. */
+:root{--bg:#fbf1dc;--fg:#22201c;--muted:#6b6358;--frame:#22201c;--accent:#ff6b4a;--card:#fff;
+  --display:"Trebuchet MS","Avenir Next",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#1d1a16;--fg:#f4ead8;--muted:#b3a894;--frame:#000;--card:#2a2621;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:grid;gap:20px}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0}
+h1 span{color:var(--accent)}
+p{margin:0;color:var(--muted);max-width:62ch}
+.lang{display:flex;gap:8px}
+.lang button{font:600 15px var(--display);border:2px solid var(--frame);border-radius:999px;padding:6px 16px;background:var(--card);color:var(--fg);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tv{border:6px solid var(--frame);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--frame);background:#000}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.beats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.beats li{font-family:var(--display);font-size:14px;border:2px solid var(--frame);border-radius:999px;padding:4px 12px;background:var(--card)}
+.beats b{color:#3aa0ff;font-variant-numeric:tabular-nums;margin-right:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-l="en" aria-pressed="true">English</button>
+    <button type="button" data-l="es" aria-pressed="false">Español</button>
+  </div>
+  <section data-l="en">
+    <h1>Erick &amp; <span>Puglietta</span>'s home lab, in 30 seconds</h1>
+    <p>A short cartoon tour, narrated by Erick's avatar in his own cloned voice: seven machines on two sites, the services in containers, the GPU that runs our own AI, and the memory that keeps the lab from repeating mistakes.</p>
+  </section>
+  <section data-l="es" hidden>
+    <h1>El home lab de Erick y <span>Puglietta</span>, en 30 segundos</h1>
+    <p>Un recorrido en caricatura, narrado por el avatar de Erick con su propia voz clonada: siete máquinas en dos sitios, los servicios en contenedores, la GPU que corre nuestra propia IA y la memoria que evita repetir errores.</p>
+  </section>
+  <div class="tv"><video id="v" controls playsinline preload="metadata" poster="poster-en.jpg" src="home-lab-30s-v4-en.mp4"></video></div>
+  <ul class="beats" data-l="en">
+    <li><b>0:00</b>Hello</li><li><b>0:05</b>7 machines, 2 sites</li><li><b>0:10</b>Proxmox services</li>
+    <li><b>0:15</b>RTX 5090, our own AI</li><li><b>0:20</b>Lab memory</li><li><b>0:25</b>Always measure. Never assume.</li>
+  </ul>
+  <ul class="beats" data-l="es" hidden>
+    <li><b>0:00</b>Hola</li><li><b>0:05</b>7 máquinas, 2 sitios</li><li><b>0:10</b>Servicios en Proxmox</li>
+    <li><b>0:15</b>RTX 5090, nuestra IA</li><li><b>0:20</b>Memoria del lab</li><li><b>0:25</b>Siempre medir. Nunca suponer.</li>
+  </ul>
+</main>
+<script>
+const v=document.getElementById('v');
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-l]').forEach(e=>{ if(e.tagName==='BUTTON') e.setAttribute('aria-pressed', e.dataset.l===l); else e.hidden = e.dataset.l!==l; });
+  const src='home-lab-30s-v4-'+l+'.mp4'; if(!v.src.endsWith(src)){ v.pause(); v.poster='poster-'+l+'.jpg'; v.src=src; }
+  try{ history.replaceState(null,'', l==='es' ? '#es' : location.pathname); }catch(e){}
+}
+document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+if(location.hash==='#es') setLang('es');
+</script>
+</body>
+</html>
